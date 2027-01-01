@@ -1,0 +1,9 @@
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:800;src:url(fonts/figtree-800.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;background:#0d0d0e;color:#fff;font:400 20px/1.5 Figtree,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
+.tube{position:fixed;top:20px;right:24px;z-index:2;display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;padding:8px}
+.tube svg{width:30px;height:30px}
+button,.get{font:inherit;font-weight:800;cursor:pointer;border:0}

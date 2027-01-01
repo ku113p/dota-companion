@@ -34,8 +34,8 @@ Stress of Russian words: the list of Ilya Koziev, CC0.
   Corrections of frequent words were found with ruaccent, License MIT.
   https://pypi.org/project/ruaccent/
 
-Fonts of the web page: Barlow and Barlow Condensed by Jeremy Tribby. License SIL OFL 1.1.
-  https://github.com/jpt/barlow
+Font of the web page: Figtree by Erik Kennedy. License SIL OFL 1.1.
+  https://github.com/erikdkennedy/figtree
 Icons of the web page: Tabler Icons. License MIT.
   https://github.com/tabler/tabler-icons
 

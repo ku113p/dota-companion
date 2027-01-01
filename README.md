@@ -13,7 +13,7 @@ You need Windows 10 or 11, Dota 2 from Steam, [Claude Desktop](https://claude.ai
 
 To undo everything: **Settings, What I change in Dota, Put everything back**, or uninstall.
 
-New versions come out here. Tell me in Issues what the flame must learn next.
+New versions come out here and on [YouTube](https://www.youtube.com/@blacktwogames). Tell me in Issues what the flame must learn next.
 
 This repository holds the page and the installer. The source code is not published. Third-party work is listed in [CREDITS.txt](CREDITS.txt).
 

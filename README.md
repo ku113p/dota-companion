@@ -1,0 +1,20 @@
+# Dota Companion
+
+A small flame that sits in your Dota 2, hears you, follows your match and answers aloud. Calm, or swearing at you. Free demo for Windows.
+
+**[Download](https://ku113p.github.io/dota-companion/DotaCompanion.exe)** · [Page with a how-to](https://ku113p.github.io/dota-companion/)
+
+You need Windows 10 or 11, Dota 2 from Steam, [Claude Desktop](https://claude.ai/download) with a paid plan, headphones and a microphone.
+
+1. Run the file. On the Windows warning press **More info**, then **Run anyway**.
+2. In Claude Desktop open the **Code** tab once, then close Claude and open it again.
+3. In the window of the flame press **Connect**, then **Enter** in Claude.
+4. Press **Start** next to Dota, and talk.
+
+To undo everything: **Settings, What I change in Dota, Put everything back**, or uninstall.
+
+This is an early demo, tested mostly against bots. Tell me in Issues what the next version must do.
+
+This repository holds the page and the installer. The source code is not published. Third-party work is listed in [CREDITS.txt](CREDITS.txt).
+
+Not affiliated with Valve or Anthropic. Dota 2 is a trademark of Valve Corporation.

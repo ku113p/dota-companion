@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dota Companion: a flame that talks to you while you play</title>
+<meta name="description" content="It hears you, follows your Dota 2 match and answers aloud. It can also swear at you. Free demo for Windows.">
+<meta property="og:title" content="Dota Companion">
+<meta property="og:description" content="A flame that follows your Dota 2 match, answers aloud and swears at you when you deserve it.">
+<link rel="icon" href="flame.webp">
+<style>
+:root{--bg:#14100d;--card:#211a15;--ink:#fff3e4;--soft:#c9b3a0;--fire:#ff6a2b}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 600px at 50% -80px,#4a2110,transparent 70%),var(--bg);color:var(--ink);font:19px/1.5 "Nunito","Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+header{text-align:center}
+header img{width:220px;height:330px;margin:-30px 0 -14px;-webkit-mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent);mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent)}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.08;font-weight:900;text-wrap:balance}
+header p{margin:16px auto 0;max-width:34em;color:var(--soft);font-size:21px;text-wrap:balance}
+.get{display:inline-block;margin-top:28px;background:var(--fire);color:#210b00;font-weight:900;font-size:clamp(20px,5.4vw,25px);padding:18px clamp(28px,7vw,44px);border-radius:99px;text-decoration:none}
+.get:hover{background:#ff834f}.get:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.under{font-size:16px!important;margin-top:12px!important}
+.talk{margin:52px 0 0;display:grid;gap:12px}
+.talk p{max-width:82%;padding:13px 20px;border-radius:22px;font-weight:700}
+.you{background:var(--card);justify-self:start;border-bottom-left-radius:6px}
+.it{background:var(--fire);color:#210b00;justify-self:end;border-bottom-right-radius:6px}
+.talk small{color:var(--soft);text-align:center}
+h2{font-size:28px;margin:60px 0 14px;font-weight:900}
+section ul,section ol{padding-left:24px}li{margin:9px 0}li::marker{color:var(--fire);font-weight:900}
+details{background:var(--card);border-radius:18px;padding:14px 20px;margin:10px 0}summary{cursor:pointer;font-weight:800}details p{margin-top:10px;color:var(--soft)}
+code{background:#33281f;border-radius:6px;padding:1px 7px;font-size:.88em;overflow-wrap:anywhere}
+a{color:#ffb184}footer{margin-top:60px;color:var(--soft);font-size:15px}
+#video{margin-top:48px;aspect-ratio:16/9;width:100%;border:0;border-radius:22px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="flame.webp" alt="A small talking flame" width="220" height="330">
+<h1>A flame that sits in your Dota and talks back</h1>
+<p>It hears you, follows your match and answers aloud: what to buy, when to run, what you did wrong. Calm, or swearing at you.</p>
+<a class="get" href="DotaCompanion.exe">Download for Windows</a>
+<p class="under">Free demo, version 0.2.6, 18 MB</p>
+</header>
+<!--VIDEO-->
+<div class="talk">
+<p class="you">Will you help me play, or will you just swear?</p>
+<p class="it">Both, damn it.</p>
+<small>From a real match against bots</small>
+</div>
+<section>
+<h2>What you need</h2>
+<ul>
+<li>Windows 10 or 11 on a computer not older than about ten years, and Dota 2 from Steam</li>
+<li><a href="https://claude.ai/download">Claude Desktop</a> with a paid Claude plan: it does the thinking and uses your plan's limits</li>
+<li>Headphones and a microphone</li>
+<li>About 1 GB for the voice and the hearing, downloaded at the first start</li>
+</ul>
+</section>
+<section>
+<h2>How to start</h2>
+<ol>
+<li>Run the file. Windows does not know it yet and warns you: press <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>In Claude Desktop open the <b>Code</b> tab once, then close Claude and open it again.</li>
+<li>In the window of the flame press <b>Connect</b>, then <b>Enter</b> in Claude.</li>
+<li>Press <b>Start</b> next to Dota, and talk.</li>
+</ol>
+</section>
+<section>
+<h2>Questions</h2>
+<details><summary>What does it change on my computer?</summary><p>It asks before it starts Dota. With your yes, Dota runs in a Borderless Window, so that you see the flame. It adds one small settings file to Dota's folder, one word at the start (<code>-gamestateintegration</code>), and its command in Claude. <b>Settings, What I change in Dota, Put everything back</b> returns all of it. So does uninstalling.</p></details>
+<details><summary>Is it a cheat?</summary><p>It reads the data that Dota itself gives to programs, and your own screen when you ask it to look. It does not touch the game's memory, press keys, or show anything hidden. Valve has not approved it, so the decision to use it is yours.</p></details>
+<details><summary>Where does my voice go?</summary><p>It is turned into text on your computer. The text and the facts of your match go to Claude under your own account. Your public match history comes from OpenDota. This program sends nothing to its author.</p></details>
+<details><summary>What does not work yet?</summary><p>This is an early demo, tested mostly against bots. Answers can take a few seconds, and it can be wrong. It speaks English, Russian, Spanish, Portuguese, German, French and Italian; the last five are fresh.</p></details>
+</section>
+<section>
+<h2>Should there be a next version?</h2>
+<p>Tell me what it must do: in the comments under the video, or in <a href="https://github.com/ku113p/dota-companion/issues">Issues</a>.</p>
+</section>
+<footer>Made by one person together with Claude. Not affiliated with Valve or Anthropic. Dota 2 is a trademark of Valve Corporation. <a href="CREDITS.txt">Voices and libraries</a></footer>
+</main>
+</body>
+</html>

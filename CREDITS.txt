@@ -1,0 +1,38 @@
+Dota Companion uses the work of these people. Thank you.
+
+Russian voice: PocketTTS-RU-fast-phonon by kvark128, made from Shtorm-PocketTTS-RU by ArtShtorm, which is made from Pocket TTS by Kyutai.
+  License CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  https://huggingface.co/kvark128/PocketTTS-RU-fast-phonon
+  https://huggingface.co/ArtShtorm/Shtorm-PocketTTS-RU
+  https://huggingface.co/kyutai/pocket-tts
+  The files are used without changes.
+
+English voice: Phonon 31m and the voice Easton by Gradium. License Apache 2.0.
+  https://huggingface.co/gradium/phonon-31m-en
+  https://huggingface.co/gradium/phonon-voices
+
+Spanish, Portuguese, German, French and Italian voices: Pocket TTS by Kyutai.
+  License CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  https://huggingface.co/kyutai/pocket-tts-without-voice-cloning
+  Changed: the weights are made smaller (8 bit) on your computer and one of them has another name, the voices are written in another form.
+  The voices Lola (Spanish) and Giovanni (Italian, also used for Portuguese and German) come from recordings of Mozilla Common Voice, CC0.
+  The voice Estelle (French) is a recording by Kyutai, CC0.
+  https://huggingface.co/kyutai/tts-voices
+
+Speech engine: ptts by Gradium. License MIT or Apache 2.0.
+  https://github.com/gradium-ai/xn-ptts
+
+Hearing: Parakeet TDT 0.6b v3 by NVIDIA, License CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  Converted and made smaller for sherpa-onnx (Apache 2.0) by its authors.
+  https://github.com/k2-fsa/sherpa-onnx
+Voice detection: Silero VAD by the Silero team. License MIT.
+  https://github.com/snakers4/silero-vad
+
+Stress of Russian words: the list of Ilya Koziev, CC0.
+  https://github.com/Koziev/NLP_Datasets
+  Corrections of frequent words were found with ruaccent, License MIT.
+  https://pypi.org/project/ruaccent/
+
+Facts about the game: Valve (dota2.com), OpenDota, Liquipedia.
+Dota 2 is a trademark of Valve Corporation. This program is not made or approved by Valve.

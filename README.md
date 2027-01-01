@@ -11,7 +11,7 @@ You need Windows 10 or 11, Dota 2 from Steam, [Claude Desktop](https://claude.ai
 3. In the window of the flame press **Connect**, then **Enter** in Claude.
 4. Press **Start** next to Dota, and talk.
 
-To undo everything: **Settings, What I change in Dota, Put everything back**, or uninstall.
+To undo everything: **What else?** next to Start, then **Put everything back**, or uninstall.
 
 New versions come out here and on [YouTube](https://www.youtube.com/@blacktwogames). Tell me in Issues what the flame must learn next.
 

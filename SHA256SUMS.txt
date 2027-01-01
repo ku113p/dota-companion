@@ -1,1 +1,1 @@
-df7a911ae9abe6077f39e45780a752ae2d98d2853c0dc3ed1407b809a480f988  DotaCompanion.exe
+dd153c8c5f08806f924fa6a4387e4a95915cf56e9eb45352c9ddb6bff954ddcd  DotaCompanion.exe

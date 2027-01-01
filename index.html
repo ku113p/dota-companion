@@ -3,85 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dota Companion: a flame that talks to you while you play</title>
-<meta name="description" content="It hears you, follows your Dota 2 match and answers aloud. It can also swear at you. Free for Windows.">
-<meta property="og:title" content="Dota Companion">
-<meta property="og:description" content="A flame that follows your Dota 2 match, answers aloud and swears at you when you deserve it.">
+<title>Dota Companion: an AI that yells at you in Dota 2</title>
+<meta name="description" content="Talk to it while you play Dota 2. It sees your match and tells you what to do next. Free for Windows.">
+<meta property="og:title" content="An AI that yells at you in Dota 2">
+<meta property="og:description" content="Talk to it while you play. It sees your match and tells you what to do next. Free for Windows.">
+<meta property="og:url" content="https://ku113p.github.io/dota-companion/">
+<meta property="og:image" content="https://i.ytimg.com/vi/hzKijoWkZv8/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10161a">
 <link rel="icon" href="flame.webp">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#14100d;--card:#211a15;--ink:#fff3e4;--soft:#c9b3a0;--fire:#ff6a2b}
+@font-face{font-family:Head;font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;font-weight:500;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;font-weight:700;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#10161a;--card:#1a2329;--line:#2c383f;--ink:#f7f1e6;--soft:#a9b6bb;--fire:#ff7a2e;--gold:#ffb52e;--dark:#1d0d02;--bar:64px}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(900px 600px at 50% -80px,#4a2110,transparent 70%),var(--bg);color:var(--ink);font:19px/1.5 "Nunito","Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:36px 20px 80px}
-header{text-align:center}
-header img{width:220px;height:330px;margin:-30px 0 -14px;-webkit-mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent);mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent)}
-h1{font-size:clamp(34px,7vw,54px);line-height:1.08;font-weight:900;text-wrap:balance}
-header p{margin:16px auto 0;max-width:34em;color:var(--soft);font-size:21px;text-wrap:balance}
-.get{display:inline-block;margin-top:28px;background:var(--fire);color:#210b00;font-weight:900;font-size:clamp(20px,5.4vw,25px);padding:18px clamp(28px,7vw,44px);border-radius:99px;text-decoration:none}
-.get:hover{background:#ff834f}.get:focus-visible{outline:4px solid #fff;outline-offset:4px}
-.follow{display:inline-block;margin-top:18px;border:2px solid var(--fire);color:var(--ink);font-weight:800;padding:12px 26px;border-radius:99px;text-decoration:none}
-.follow:hover{background:#33281f}.follow:focus-visible{outline:4px solid #fff;outline-offset:4px}
-.under{font-size:16px!important;margin-top:12px!important}
-.talk{margin:52px 0 0;display:grid;gap:12px}
-.talk p{max-width:82%;padding:13px 20px;border-radius:22px;font-weight:700}
-.you{background:var(--card);justify-self:start;border-bottom-left-radius:6px}
-.it{background:var(--fire);color:#210b00;justify-self:end;border-bottom-right-radius:6px}
-.talk small{color:var(--soft);text-align:center}
-h2{font-size:28px;margin:60px 0 14px;font-weight:900}
-section ul,section ol{padding-left:24px}li{margin:9px 0}li::marker{color:var(--fire);font-weight:900}
-details{background:var(--card);border-radius:18px;padding:14px 20px;margin:10px 0}summary{cursor:pointer;font-weight:800}details p{margin-top:10px;color:var(--soft)}
-code{background:#33281f;border-radius:6px;padding:1px 7px;font-size:.88em;overflow-wrap:anywhere}
-a{color:#ffb184}footer{margin-top:60px;color:var(--soft);font-size:15px}
-#video{margin-top:48px;aspect-ratio:16/9;width:100%;border:0;border-radius:22px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{background:var(--bg);color:var(--ink);font:500 19px/1.45 Text,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Head,Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;text-wrap:balance}
+svg{width:1.25em;height:1.25em;flex:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.bar{position:sticky;top:0;z-index:5;height:var(--bar);background:#10161af2;border-bottom:1px solid var(--line)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.bar a{text-decoration:none;font-weight:700;font-size:17px}
+.name{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:Head;font-size:25px!important;text-transform:uppercase;white-space:nowrap}
+.name img{width:34px;height:51px;-webkit-mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent);mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent)}
+.bar nav{display:flex;gap:26px}.bar nav a{color:var(--soft)}.bar nav a:hover{color:var(--ink)}
+.tube{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#17110c;padding:9px 15px;border-radius:10px;white-space:nowrap}
+.tube svg{color:#f00;width:26px;height:26px}.tube:hover{background:#ffe3d1}
+.hero{min-height:calc(100svh - var(--bar) - 104px);display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:56px;padding-block:min(32px,3svh)}
+h1{font-size:clamp(50px,min(7.6vw,13.5svh),108px)}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:clamp(20px,2vw,24px);max-width:25em;margin-top:min(20px,2.4svh);color:#dce2e0}
+.get{display:inline-flex;align-items:center;gap:12px;background:var(--fire);color:var(--dark);font-weight:700;font-size:23px;line-height:1.1;padding:19px 30px;border:0;border-radius:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.get:hover{background:#ff9455}.get svg{width:28px;height:28px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:min(30px,3.4svh)}
+.note{color:var(--soft);font-size:17px;margin-top:16px}
+.note b{color:var(--ink)}
+.phone .pc,.send,.sent{display:none}
+.phone .send{display:inline-flex}
+.clip{position:relative;justify-self:center;height:min(calc(100svh - var(--bar) - 150px),640px);min-height:360px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:3px solid var(--fire);padding:0;display:block;cursor:pointer}
+.clip img,.clip iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.clip span{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;color:#17110c;font:700 19px/1 Text,sans-serif;padding:15px 22px;border-radius:99px;white-space:nowrap}
+.clip:hover span{background:#ffe3d1}
+.down{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;color:var(--ink);text-decoration:none;font-weight:700;border-top:1px solid var(--line);background:var(--card)}
+.down:hover{background:#223038}.down svg{color:var(--fire);animation:nod 1.8s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(5px)}}
+section{padding-block:84px 0}
+h2{font-size:clamp(40px,5vw,60px);margin-bottom:30px}
+.says{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.says div{background:var(--card);border-radius:18px;padding:26px 24px 28px}
+.says h3{display:flex;align-items:center;gap:10px;font-size:27px;color:var(--soft)}
+.says svg{color:var(--fire)}
+.says p{position:relative;min-height:76px;display:flex;align-items:center;font-weight:700;font-size:22px;line-height:1.25;margin-top:18px;background:#2c383f;border-radius:16px;padding:12px 16px 12px 66px}
+.says p:before{content:"";position:absolute;left:8px;top:calc(50% - 40px);width:50px;height:75px;background:url(flame.webp) center/contain no-repeat;-webkit-mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent);mask:radial-gradient(ellipse 36% 47% at 50% 54%,#000 62%,transparent)}
+.says q{display:block;margin-top:14px;font-size:19px}
+.says small{display:block;color:var(--soft);font-size:17px;margin-top:12px}
+.need{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;margin-bottom:40px}
+.need li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:12px 18px;font-weight:700;font-size:18px}
+.need svg{color:var(--fire)}
+.need .must{background:#3a2612}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0;list-style:none;counter-reset:n}
+.steps li{counter-increment:n;border-top:4px solid var(--fire);padding-top:18px}
+.steps li{display:flex;flex-direction:column}
+.steps p{margin-bottom:20px}
+.shot{order:3;margin-top:auto;width:100%;height:auto;max-width:340px;aspect-ratio:640/824;border-radius:18px;display:block}
+.warn{background:#0067b8;color:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:14px;font:500 17px/1.4 "Segoe UI",Text,sans-serif}
+.warn b{font-size:26px;line-height:1.15;font-weight:500}.warn u{font-weight:700}.warn i{margin-top:auto;align-self:flex-end;font-style:normal;border:2px solid #fff;padding:9px 18px}
+.steps h3{font-size:31px}.steps h3:before{content:counter(n) ". ";color:var(--gold)}
+.steps p{margin-top:10px;color:#dce2e0}
+kbd{font:700 .9em Text,sans-serif;background:#2c383f;color:#fff;border-radius:7px;padding:3px 9px;white-space:nowrap}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:22px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--fire);transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+details p{color:#dce2e0;padding:0 40px 22px 0;max-width:42em}
+.end{margin-top:90px;background:var(--fire);color:var(--dark)}
+.end .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-block:38px}
+.end h2{margin:0}.end p{font-weight:700;margin-top:8px}
+.end .get{background:var(--dark);color:#fff}.end .get:hover{background:#3b1c07}.end .tube{text-decoration:none;font-weight:700;padding:15px 20px;border-radius:14px}
+.end .act{margin:0}
+footer{color:var(--soft);font-size:15px;padding-block:28px 40px}
+@media(max-width:860px){
+h1{font-size:clamp(50px,15vw,92px)}
+.bar nav{display:none}
+.hero{grid-template-columns:1fr;gap:30px;padding-block:26px 34px;min-height:0}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.hero>div:first-child{display:contents}
+.lead{margin-top:14px}
+.clip{order:1;align-self:center;margin-top:20px;height:auto;width:min(100%,360px);min-height:0}
+button.clip{width:100%;max-width:520px;aspect-ratio:4/3}
+button.clip img{object-position:50% 43%}
+button.clip span{bottom:14px}
+.act{order:2;margin-top:20px}.note{order:3}
+.says p{font-size:21px}
+.warn{aspect-ratio:640/440;padding:22px}
+.says,.steps{grid-template-columns:1fr}
+section{padding-top:64px}
+}
+@media(max-width:420px){.name{font-size:21px!important}.bar .wrap{gap:12px}.get{width:100%;justify-content:center;padding-inline:18px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.down svg{animation:none}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<img src="flame.webp" alt="A small talking flame" width="220" height="330">
-<h1>A flame that sits in your Dota and talks back</h1>
-<p>It hears you, follows your match and answers aloud: what to buy, when to run, what you did wrong. Calm, or swearing at you.</p>
-<a class="get" href="DotaCompanion.exe" data-goatcounter-click="dota-companion-download" data-goatcounter-title="Dota Companion: download">Download for Windows</a>
-<p class="under">Free, version 0.2.6, 18 MB</p>
-</header>
-<!--VIDEO-->
-<div class="talk">
-<p class="you">Will you help me play, or will you just swear?</p>
-<p class="it">Both, damn it.</p>
-<small>From a real match against bots</small>
+<script>if(!/Windows NT/.test(navigator.userAgent))document.body.className="phone"</script>
+<svg style="display:none"><symbol id="brand-youtube-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-12a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-9 6v6a1 1 0 0 0 1.514 .857l5 -3a1 1 0 0 0 0 -1.714l-5 -3a1 1 0 0 0 -1.514 .857z" /></symbol><symbol id="brand-windows-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M21 13v5c0 1.57 -1.248 2.832 -2.715 2.923l-.113 .003l-.042 .018a1 1 0 0 1 -.336 .056l-.118 -.008l-4.676 -.585v-7.407zm-10 0v7.157l-5.3 -.662c-1.514 -.151 -2.7 -1.383 -2.7 -2.895v-3.6zm0 -9.158v7.158h-8v-3.6c0 -1.454 1.096 -2.648 2.505 -2.87zm10 2.058v5.1h-8v-7.409l4.717 -.589c1.759 -.145 3.283 1.189 3.283 2.898" /></symbol><symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></symbol><symbol id="player-play-filled" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></symbol><symbol id="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" /><path d="M18 13l-6 6" /><path d="M6 13l6 6" /></symbol><symbol id="shopping-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304" /><path d="M9 11v-5a3 3 0 0 1 6 0v5" /></symbol><symbol id="alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" /></symbol><symbol id="message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></symbol><symbol id="brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8" /><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8" /><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5" /><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0" /><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5" /><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10" /></symbol><symbol id="headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3" /><path d="M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3" /><path d="M4 15v-3a8 8 0 0 1 16 0v3" /></symbol><symbol id="microphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5" /><path d="M5 10a7 7 0 0 0 14 0" /><path d="M8 21l8 0" /><path d="M12 17l0 4" /></symbol><symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></symbol><symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6" /></symbol></svg>
+<div class="bar"><div class="wrap">
+<a class="name" href="#top"><img src="flame.webp" alt="">Dota Companion</a>
+<nav><a href="#does">What it does</a><a href="#start">How to start</a><a href="#questions">Questions</a></nav>
+<a class="tube" href="https://www.youtube.com/@blacktwogames?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="dota-companion-subscribe"><svg aria-hidden="true"><use href="#brand-youtube-filled"/></svg>Subscribe</a>
+</div></div>
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>An AI that <em>yells at you</em> in Dota 2</h1>
+<p class="lead">A talking flame sits on your screen. It sees your match, tells you what to do next and answers when you talk to it. Not politely.</p>
+<div class="act">
+<a class="get pc" href="DotaCompanion.exe" data-goatcounter-click="dota-companion-download"><svg aria-hidden="true"><use href="#brand-windows-filled"/></svg>Download for Windows</a>
+<button class="get send" data-goatcounter-click="dota-companion-send"><svg aria-hidden="true"><use href="#send"/></svg>Send the link to my PC</button>
 </div>
-<section>
-<h2>What you need</h2>
-<ul>
-<li>Windows 10 or 11 on a computer not older than about ten years, and Dota 2 from Steam</li>
-<li><a href="https://claude.ai/download">Claude Desktop</a> with a paid Claude plan: it does the thinking and uses your plan's limits</li>
-<li>Headphones and a microphone</li>
-<li>About 1 GB for the voice and the hearing, downloaded at the first start</li>
-</ul>
+<p class="note"><b>Free</b>, 18 MB. It thinks with <b>Claude</b>, an AI app. You need your own <b style="white-space:nowrap">paid Claude plan</b>.</p>
+</div>
+<button class="clip" aria-label="Play the video: My AI yells at me when I play Dota"><img src="short.webp" width="600" height="1067" alt="A Dota 2 match with the flame saying: push their base"><span><svg aria-hidden="true"><use href="#player-play-filled"/></svg>Watch it yell</span></button>
+</div>
+<a class="down" href="#does">What it does and how to start <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+<section id="does" class="wrap">
+<h2>What it yells about</h2>
+<div class="says">
+<div><h3><svg aria-hidden="true"><use href="#shopping-bag"/></svg>What to buy</h3><p>“You've got 500 gold, buy the damn Boots now.”</p><small>It knows your gold, your items and the enemies.</small></div>
+<div><h3><svg aria-hidden="true"><use href="#alert-triangle"/></svg>When to run</h3><p>“You are alone on their side, go back!”</p><small>It watches your health and who is near you.</small></div>
+<div><h3><svg aria-hidden="true"><use href="#message-circle"/></svg>Anything you ask</h3><q>Will you help me, or just swear?</q><p>“Both, damn it.”</p><small>Just speak. Too rude? Say “don't swear” and it stops.</small></div>
+</div>
 </section>
-<section>
+<section id="start" class="wrap">
 <h2>How to start</h2>
-<ol>
-<li>Run the file. Windows does not know it yet and warns you: press <b>More info</b>, then <b>Run anyway</b>.</li>
-<li>In Claude Desktop open the <b>Code</b> tab once, then close Claude and open it again.</li>
-<li>In the window of the flame press <b>Connect</b>, then <b>Enter</b> in Claude.</li>
-<li>Press <b>Start</b> next to Dota, and talk.</li>
+<ul class="need">
+<li><svg aria-hidden="true"><use href="#brand-windows-filled"/></svg>Windows 10 or 11</li>
+<li class="must"><svg aria-hidden="true"><use href="#brain"/></svg><span><a href="https://claude.ai/download">Claude Desktop</a>, paid plan</span></li>
+<li><svg aria-hidden="true"><use href="#headphones"/></svg>Headphones</li>
+<li><svg aria-hidden="true"><use href="#microphone"/></svg>Microphone</li>
+<li><svg aria-hidden="true"><use href="#download"/></svg>1 GB for the voice</li>
+</ul>
+<ol class="steps">
+<li><h3>Install</h3><p>Run the file. Windows does not know it yet and shows a warning: press <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p><div class="shot warn" aria-hidden="true"><b>Windows protected your PC</b><span>Windows does not know this app yet.</span><u>More info</u><i>Run anyway</i></div></li>
+<li><h3>Connect Claude</h3><p>In Claude Desktop open the <kbd>Code</kbd> tab once and restart Claude. Then press <kbd>Connect</kbd> in the Dota Companion window and <kbd>Enter</kbd> in Claude.</p><img class="shot" src="app-ready.webp" width="640" height="824" loading="lazy" alt="The Dota Companion window with the Connect button next to Claude"></li>
+<li><h3>Play</h3><p>Press <kbd>Start</kbd> next to Dota. Talk to the flame like to a friend on the couch.</p><img class="shot" src="app-here.webp" width="640" height="824" loading="lazy" alt="The Dota Companion window with the Start button next to Dota"></li>
 </ol>
 </section>
-<section>
+<section id="questions" class="wrap">
 <h2>Questions</h2>
-<details><summary>What does it change on my computer?</summary><p>It asks before it starts Dota. With your yes, Dota runs in a Borderless Window, so that you see the flame. It adds one small settings file to Dota's folder, one word at the start (<code>-gamestateintegration</code>), and its command in Claude. <b>Settings, What I change in Dota, Put everything back</b> returns all of it. So does uninstalling.</p></details>
-<details><summary>Is it a cheat?</summary><p>It reads the data that Dota itself gives to programs, and your own screen when you ask it to look. It does not touch the game's memory, press keys, or show anything hidden. Valve has not approved it, so the decision to use it is yours.</p></details>
-<details><summary>Where does my voice go?</summary><p>It is turned into text on your computer. The text and the facts of your match go to Claude under your own account. Your public match history comes from OpenDota. This program sends nothing to its author.</p></details>
-<details><summary>How well does it work?</summary><p>It follows the whole match and answers in a few seconds. It can be wrong, so the last word is yours. So far it was tried mostly in bot matches. It speaks English, Russian, Spanish, Portuguese, German, French and Italian; English and Russian are tried the most.</p></details>
+<details open><summary>Is it a cheat?<svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><p>It reads only what Dota itself gives to programs, and your screen when you ask it to look. It does not touch the game's memory, press keys or show anything hidden. Valve has not approved it, so the decision is yours.</p></details>
+<details><summary>What does it change on my computer?<svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><p>It asks first. Dota gets a Borderless Window, so that you see the flame, one small settings file and one launch option (<kbd>-gamestateintegration</kbd>). Claude gets one command. <b>Put everything back</b> in the settings returns all of it, and so does uninstalling.</p></details>
+<details><summary>Who hears my voice?<svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><p>Nobody. Your computer turns it into text. The text and the facts of your match go to Claude under your own account. Your public match history comes from OpenDota. Nothing is sent to the author.</p></details>
+<details><summary>Is it always right?<svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><p>No, and it answers in a few seconds, not at once. So far it was tried mostly in bot matches.</p></details>
+<details><summary>Which languages does it speak?<svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><p>English and Russian best. Also Spanish, Portuguese, German, French and Italian.</p></details>
 </section>
-<section>
-<h2>Stay in touch</h2>
-<p>New versions come out here, and you see them first on YouTube. Tell me what the flame must learn next: in the comments under the video, or in <a href="https://github.com/ku113p/dota-companion/issues">Issues</a>.</p>
-<a class="follow" href="https://www.youtube.com/@blacktwogames?sub_confirmation=1" data-goatcounter-click="dota-companion-subscribe" data-goatcounter-title="Dota Companion: subscribe">Subscribe on YouTube</a>
-</section>
-<footer>Made by one person together with Claude. Not affiliated with Valve or Anthropic. Dota 2 is a trademark of Valve Corporation. <a href="CREDITS.txt">Voices and libraries</a>. This page counts visits and downloads without cookies.</footer>
+<div class="end"><div class="wrap">
+<div><h2>Let it yell at you</h2><p>What should it learn next? Write <a href="https://www.youtube.com/shorts/hzKijoWkZv8" target="_blank" rel="noopener">under the video</a> or <a href="https://github.com/ku113p/dota-companion/issues">on GitHub</a>.</p></div>
+<div class="act">
+<a class="get pc" href="DotaCompanion.exe" data-goatcounter-click="dota-companion-download"><svg aria-hidden="true"><use href="#brand-windows-filled"/></svg>Download</a>
+<button class="get send" data-goatcounter-click="dota-companion-send"><svg aria-hidden="true"><use href="#send"/></svg>Send to my PC</button>
+<a class="tube" href="https://www.youtube.com/@blacktwogames?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="dota-companion-subscribe"><svg aria-hidden="true"><use href="#brand-youtube-filled"/></svg>Subscribe</a>
+</div>
+</div></div>
 </main>
+<footer class="wrap">Version 0.2.6. Made by one person together with Claude. Not affiliated with Valve or Anthropic. Dota 2 is a trademark of Valve Corporation. <a href="CREDITS.txt">Credits</a>. This page counts visits and button presses without cookies.</footer>
+<script>
+const clip = document.querySelector(".clip");
+clip.addEventListener("click", () => {
+  const box = document.createElement("div");
+  box.className = "clip";
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/hzKijoWkZv8?autoplay=1&playsinline=1&rel=0" title="My AI yells at me when I play Dota" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+  clip.replaceWith(box);
+  window.goatcounter?.count?.({ path: "dota-companion-video", event: true });
+});
+for (const get of document.querySelectorAll("a.pc")) get.addEventListener("click", () => setTimeout(() => document.querySelector("#start").scrollIntoView(), 400));
+const link = "https://ku113p.github.io/dota-companion/?ref=phone";
+for (const send of document.querySelectorAll(".send")) send.addEventListener("click", async () => {
+  if (navigator.share) return navigator.share({ title: "Dota Companion", url: link }).catch(() => {});
+  try {
+    await navigator.clipboard.writeText(link);
+    send.lastChild.textContent = "Copied. Open it on your PC";
+  } catch {
+    prompt("Copy this link and open it on your PC:", link);
+  }
+});
+</script>
 <script data-goatcounter="https://ku113p.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

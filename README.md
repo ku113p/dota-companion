@@ -1,6 +1,6 @@
 # Dota Companion
 
-A small flame that sits in your Dota 2, hears you, follows your match and answers aloud. Calm, or swearing at you. Free for Windows.
+An AI that yells at you in Dota 2. A talking flame sits on your screen, sees your match, tells you what to do next and answers when you talk to it. Free for Windows.
 
 **[Download](https://ku113p.github.io/dota-companion/DotaCompanion.exe)** · [Page with a how-to](https://ku113p.github.io/dota-companion/)
 
